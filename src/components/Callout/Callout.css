@@ -1,0 +1,120 @@
+/* Callout — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-callout {
+  display: flex;
+  align-items: flex-start;
+  padding: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* ── Highlight variant ── */
+.ds-callout--highlight {
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-callout__content {
+  flex: 1 0 0;
+  font-size: var(--text-body-1);
+  line-height: var(--leading-normal);
+}
+
+.ds-callout__title {
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+}
+
+.ds-callout__description {
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-callout__icon {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-callout__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Cancelation variant ── */
+.ds-callout--cancelation {
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+}
+
+.ds-callout__reservation-title {
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  line-height: var(--leading-normal);
+  margin: 0;
+  width: 100%;
+}
+
+.ds-callout__reservation-content {
+  display: flex;
+  gap: calc(var(--spacing) * 4);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.ds-callout__image-container {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 27);
+  height: calc(var(--spacing) * 18);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ds-callout__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ds-callout__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-border);
+}
+
+.ds-callout__details {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  line-height: var(--leading-normal);
+}
+
+.ds-callout__status {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold-underlined);
+  color: var(--color-danger);
+  margin: 0;
+}
+
+.ds-callout__info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  color: var(--color-text);
+}
+
+.ds-callout__property-name {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  margin: 0;
+}
+
+.ds-callout__reservation-code {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-regular);
+  margin: 0;
+}

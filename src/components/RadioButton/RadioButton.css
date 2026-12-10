@@ -1,0 +1,132 @@
+/* RadioButton — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-radiobutton {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+}
+
+.ds-radiobutton--group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.ds-radiobutton__legend {
+  padding: 0;
+  margin-bottom: calc(var(--spacing) * 2);
+  color: var(--color-text-secondary);
+}
+
+.ds-radiobutton__options {
+  display: flex;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-radiobutton--vertical .ds-radiobutton__options {
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-radiobutton:not(.ds-radiobutton--group),
+.ds-radiobutton__option {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.ds-radiobutton__field {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.ds-radiobutton__label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  cursor: pointer;
+}
+
+.ds-radiobutton__radio {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.ds-radiobutton__radio-inner {
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+/* Checked state */
+.ds-radiobutton__field:checked + .ds-radiobutton__label .ds-radiobutton__radio {
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.ds-radiobutton__field:checked + .ds-radiobutton__label .ds-radiobutton__radio-inner {
+  opacity: 1;
+}
+
+/* Hover state */
+.ds-radiobutton__label:hover .ds-radiobutton__radio {
+  border-color: var(--color-text);
+}
+
+/* Focus state */
+.ds-radiobutton__field:focus-visible + .ds-radiobutton__label .ds-radiobutton__radio {
+  border-color: var(--color-text);
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thin);
+}
+
+/* Disabled state */
+.ds-radiobutton__field:disabled + .ds-radiobutton__label {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.ds-radiobutton__field:disabled + .ds-radiobutton__label .ds-radiobutton__radio {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.ds-radiobutton__field:disabled:checked + .ds-radiobutton__label .ds-radiobutton__radio {
+  background: var(--color-text-disabled);
+  border-color: var(--color-text-disabled);
+}
+
+/* Text container */
+.ds-radiobutton__text-container {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 0.5);
+}
+
+.ds-radiobutton__text {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+}
+
+.ds-radiobutton__subtext {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+}

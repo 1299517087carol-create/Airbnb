@@ -1,0 +1,13 @@
+/* CalloutIcon — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-callout-icon {
+  display: inline-block;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  flex-shrink: 0;
+}
+
+.ds-callout-icon--diamond,
+.ds-callout-icon--tags,
+.ds-callout-icon--clock {
+  /* Variant-specific styles if needed */
+}

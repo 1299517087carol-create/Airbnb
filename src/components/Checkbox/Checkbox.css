@@ -1,0 +1,116 @@
+/* Checkbox — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  position: relative;
+}
+
+.ds-checkbox__field {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.ds-checkbox__label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-checkbox__box {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.ds-checkbox__check {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  color: var(--color-on-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+/* Checked state */
+.ds-checkbox__field:checked + .ds-checkbox__label .ds-checkbox__box {
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.ds-checkbox__field:checked + .ds-checkbox__label .ds-checkbox__check {
+  opacity: 1;
+}
+
+/* Hover state */
+.ds-checkbox__label:hover .ds-checkbox__box {
+  border-color: var(--color-text);
+}
+
+/* Focus state */
+.ds-checkbox__field:focus-visible + .ds-checkbox__label .ds-checkbox__box {
+  border-color: var(--color-text);
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thin);
+}
+
+/* Disabled state */
+.ds-checkbox__field:disabled + .ds-checkbox__label {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.ds-checkbox__field:disabled + .ds-checkbox__label .ds-checkbox__box {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.ds-checkbox__field:disabled:checked + .ds-checkbox__label .ds-checkbox__box {
+  background: var(--color-text-disabled);
+  border-color: var(--color-text-disabled);
+}
+
+/* Invalid state */
+.ds-checkbox--invalid .ds-checkbox__box {
+  border-color: var(--color-danger);
+}
+
+/* Size variants */
+.ds-checkbox--small .ds-checkbox__label {
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+}
+
+.ds-checkbox--medium .ds-checkbox__label {
+  font-size: var(--text-body-1);
+  line-height: var(--leading-normal);
+}
+
+/* Text container */
+.ds-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 0.5);
+}
+
+.ds-checkbox__main-text {
+  font-weight: var(--font-weight-regular);
+}
+
+.ds-checkbox__sub-text {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+}
