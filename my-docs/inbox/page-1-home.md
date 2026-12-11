@@ -27,149 +27,67 @@ Don't write real names, phone numbers or passwords. Your site can become public.
 
 ## 1. What pages are you building?
 
-<!--
-Make 3–4 pages. Change "Page 1" to the page name. Need a 4th page? Copy the 4 lines of a page.
-
-EXAMPLE
-- Home
-  - Address: /
-  - Tab title: Weekend Stays
-  - For: showing stays you can book this weekend
-- Stay details
-  - Address: /stay
-  - Tab title: Stay details · Weekend Stays
-  - For: showing one stay with its price and rating
--->
-
-- Page 1:
-  - Address:
-  - Tab title:
-  - For:
-- Page 2:
-  - Address:
-  - Tab title:
-  - For:
-- Page 3:
-  - Address:
-  - Tab title:
-  - For:
+- Page 1: Home
+  - Address: /home
+  - Tab title: Home
+  - For: the first page people see, with a search bar, a list of stays and an FAQ section
 
 ## 2. Do you have a Figma link for each page?
 
-<!--
-Paste the link to the WHOLE PAGE FRAME, not to one part.
-In Figma: select the page frame → right-click → Copy/Paste as → Copy link to selection.
-No link for a page? Write: none
+- Page 1: https://www.figma.com/design/meQwAeSC8jTOPZovOfYLF1/Airbnb-UI-Kit--Community-?node-id=351-3022&m=dev
 
-EXAMPLE
-- Home: https://www.figma.com/design/XXXX/Airbnb-UI-Kit?node-id=000-000
-- Stay details: https://www.figma.com/design/XXXX/Airbnb-UI-Kit?node-id=000-000
-- About: none
--->
-
-- Page 1:
-- Page 2:
-- Page 3:
-
-## 3. What sections does each page have?
-
-<!--
-Write the sections from top to bottom. Put the EXACT WORDS you want on the page in quotes.
-
-EXAMPLE
-Home
-1. Header: logo text "Weekend Stays", links "Home" and "About"
-2. Hero: big title "Find a quiet weekend", small text "Small stays, two hours from the city.", a search box, a "Dates" button
-3. Stay list: 4 stay cards (picture, place, dates, price, rating, heart)
-4. Footer: "© 2026 Weekend Stays"
--->
+## 3. What sections does this page have?
 
 **Page 1**
 
-1.
-2.
-3.
+1. Header: logo on the left. In the middle a search pill with "Anywhere", "Any week", "Add guests" and a round search button. On the right: "Become a Host", a globe icon, a menu button and my profile picture.
+2. Hero: a big mountain and lake photo in the background with the title "Start Your Trip with Airbnb" in the middle. Under the title a white search bar with 4 fields: "Where" / "Search destinations", "Check-in" / "Add dates", "Check-out" / "Add dates", "Who" / "Add guests", and a round search button on the right.
+3. Where: the title "Where", then 8 stay cards, 4 in a row and 2 rows.
+4. Recommended: the title "Recommended", then 4 stay cards, 4 in a row and 1 row.
+5. FAQ: a light grey background. On the left the big title "Your questions, answered" and under it "Can't find what you're looking for? Visit our Help Center" where "Help Center" is underlined. On the right 6 accordion rows, all titled "What is AirCover?". The first one is open by default and shows the text "AirCover is comprehensive protection included for free with every booking. It includes protection from Host cancellations, listing inaccuracies, and other issues like trouble checking in, as well as a 24-hour safety line." and an underlined link "Learn more about how AirCover protects your booking".
 
-**Page 2**
+**Things the page shows** (stay cards)
 
-1.
-2.
-3.
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
+- Groveland, California - Yosemite National Park - Oct 23 - 28 - $289 night - rating 4.91
 
-**Page 3**
-
-1.
-2.
-3.
-
-**Things the pages show** (stays, menu items, products…)
-
-<!--
-Write each item on one line. The AI uses only these and never makes up items.
-Pictures go in my-assets/images with exactly the names you write. A missing picture → the item is made without it.
-
-EXAMPLE
-- Gangneung, Korea · Nov 28–30 · $89 night · rating 4.91 · picture stay-1.jpg
-- Jeonju, Korea · Dec 5–7 · $64 night · rating 4.78 · picture stay-2.jpg
--->
-
--
--
+<!-- The first 8 cards are the "Where" section. The last 4 cards are the "Recommended" section. Each card shows a heart icon on the top right of the image and small dots at the bottom of the image. No pictures yet, just a grey box. -->
 
 ## 4. What does each section do?
 
-<!--
-For each thing people can click or type in, write what happens: "section, thing: what it does".
-"Nothing, just shows it" is a fine answer. Going to another page is a LINK, not a button.
-A demo action only shows a message. Nothing is really booked or sent.
-
-EXAMPLE
-Home
-- Header, "About" link: goes to /about
-- Hero, search box: shows only the cards whose place has the typed word. If nothing matches, shows "No stays found."
-- Hero, "Dates" button: (left empty on purpose → the AI asks about it)
-- Stay list, a stay card: goes to /stay
-- Stay list, heart: turns full or empty when clicked. Not saved after the page reloads.
-Stay details
-- Book, "Reserve" button: shows "Thanks! This is a demo — no booking was made."
--->
-
 **Page 1**
 
--
--
-
-**Page 2**
-
--
--
-
-**Page 3**
-
--
--
-
-> **Rule for the AI:** If the Figma design shows something people can use (a button, link, icon, input box, tab, toggle…) and this part doesn't say what it does, **don't guess.** Write it as a question (`[NEEDS CLARIFICATION]`) and ask me with choices before building it. "Leave it out for now" is a fine choice.
+- Header, logo: goes to /
+- Header, search pill: nothing, just shows it
+- Hero, search bar: I can type a place in "Where". When I press the search button, show only the stay cards with that place. If there are none, show "No stays found."
+- Hero, "Check-in" / "Check-out" / "Who" fields: nothing, just show them
+- Where and Recommended, a stay card: goes to /listing
+- Where and Recommended, heart icon: turns full or empty when clicked. Not saved after the page reloads.
+- FAQ, an accordion row: the row I click opens or closes. Only one row open at a time.
+- FAQ, "Help Center" link: nothing, just shows it
+- FAQ, "Learn more about how AirCover protects your booking" link: nothing, just shows it
+- Header, "Become a Host" / globe icon / menu button / profile picture: nothing, just show them
 
 ## 5. Do you have design rules?
 
-<!--
-Write only the rules you care about. Leave the rest empty: the AI follows your Figma design.
-The kit uses spaces in multiples of 4px (like 24px, 64px, 80px). If a value doesn't fit, the AI asks you first.
-
-EXAMPLE
-- Left and right page margin: 80px on a computer, 24px on a phone
-- Space between sections: 64px
-- Space between cards (gap): 24px
-- Widest content: 1120px
-- Cards in one row: 4 on a computer, 2 on a tablet, 1 on a phone
--->
-
-- Left and right page margin:
-- Space between sections:
-- Space between cards (gap):
-- Widest content:
-- Cards in one row:
+- Left and right page margin: 80px
+- Space between sections: 80px
+- Space between cards (gap): 56px
+- Widest content: 1280px
+- Cards in one row: 4 on a computer
 - Other rules:
-
-> **Rule for the AI:** For every rule left empty here, use what the Figma design of that page shows: its layout, spacing and sizes, as in the Figma code (CSS). Don't make up values. If a page has no Figma link and the rule is empty, ask me. Colors and fonts always come from my Figma file through the kit's tokens.
+  - "Where" section: 8 stay cards, 4 in a row, 2 rows.
+  - "Recommended" section: 4 stay cards, 4 in a row, 1 row.
+  - FAQ section: a light grey background. Left column has the big title and the Help Center line. Right column has 6 accordion rows stacked.
+  - All stay card images are grey boxes (#E0E0E0) with 12px rounded corners.
+  - Computer only, 1440px wide.
