@@ -1,7 +1,7 @@
 ---
 kind: component
 component: Card
-revision: 1
+revision: 2
 status: approved
 source_kind: figma
 source_url: https://www.figma.com/design/meQwAeSC8jTOPZovOfYLF1/Airbnb-UI-Kit--Community-?node-id=238-2378&m=dev
@@ -79,6 +79,14 @@ The Card component is a complex composite component with 6 variants representing
 | Surface | #FFFFFF | --color-surface | Card background |
 | Shadow | elevation-03 | --shadow-elevation-03 | Card elevation |
 | Gradient | --gradient-card-1 | --gradient-card-1 | Reservation Card overlay |
+
+## Color Mapping Decisions
+
+Based on user approval:
+- #B0B0B0 → --color-neutral-06 (image placeholder background)
+- #5E5E5E → --color-neutral-08 (secondary text)
+
+These mappings are already defined in the token mapping table above.
 
 ## Implementation Approach
 

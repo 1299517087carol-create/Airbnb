@@ -2,7 +2,7 @@
   "$comment": "scripts/figma-tokens.mjs 가 Figma MCP 로 가져온 변수. 손으로 고치지 말고 다시 가져온다. 우리 쪽 정의는 .ds/source.json.",
   "schema_version": "1.0",
   "file_key": "meQwAeSC8jTOPZovOfYLF1",
-  "imported_at": "2026-11-25T19:49:10.996Z",
+  "imported_at": "2026-12-11T09:06:05.781Z",
   "nodes": [
     "245:3518",
     "238:2153",
@@ -10,7 +10,12 @@
     "238:2188",
     "238:2309",
     "238:2378",
-    "213:1943"
+    "213:1943",
+    "238:2383",
+    "238:2461",
+    "238:2517",
+    "238:2379",
+    "359:2849"
   ],
   "collections": [
     {
@@ -243,6 +248,14 @@
           "category": "GRADIENT",
           "value": "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 325 51' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.785 -5.5463e-7 0.0000035344 72.091 -12.853 51)'><stop stop-color='rgba(211,55,83,1)' offset='0'/><stop stop-color='rgba(209,54,96,1)' offset='0.52835'/><stop stop-color='rgba(199,45,101,1)' offset='1'/></radialGradient></defs></svg>\")",
           "figmaName": "Gradient fill of Card"
+        },
+        {
+          "id": "figma-gradient-part-1",
+          "name": "part-1",
+          "type": "STRING",
+          "category": "GRADIENT",
+          "value": "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 325 51' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.785 -5.5463e-7 0.0000035344 72.091 -12.853 51)'><stop stop-color='rgba(211,55,83,1)' offset='0'/><stop stop-color='rgba(209,54,96,1)' offset='0.52835'/><stop stop-color='rgba(199,45,101,1)' offset='1'/></radialGradient></defs></svg>\")",
+          "figmaName": "Gradient fill of part"
         }
       ]
     }
@@ -485,6 +498,27 @@
         "questions": [
           "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
         ]
+      },
+      {
+        "name": "Body Copy/13pt Regular",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 13, weight: 400, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "13",
+          "weight": "400",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
       }
     ],
     "questions": [
@@ -573,6 +607,16 @@
       "uses": [
         "Card type= Reservation Card (238:2383) · gradient"
       ]
+    },
+    {
+      "name": "part-1",
+      "part": "part",
+      "partName": "part",
+      "node": "359:2849",
+      "value": "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 325 51' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.785 -5.5463e-7 0.0000035344 72.091 -12.853 51)'><stop stop-color='rgba(211,55,83,1)' offset='0'/><stop stop-color='rgba(209,54,96,1)' offset='0.52835'/><stop stop-color='rgba(199,45,101,1)' offset='1'/></radialGradient></defs></svg>\")",
+      "uses": [
+        "Component 1 (378:5446) · gradient"
+      ]
     }
   ],
   "raw": {
@@ -611,6 +655,7 @@
     "Header/22pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 22, weight: 590, lineHeight: 100, letterSpacing: 0)",
     "Mirco Text/10pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 10, weight: 590, lineHeight: 100, letterSpacing: 0)",
     "Elevation 03": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)",
-    "Gray_02/10": "#FFFFFF"
+    "Gray_02/10": "#FFFFFF",
+    "Body Copy/13pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 13, weight: 400, lineHeight: 100, letterSpacing: 0)"
   }
 }

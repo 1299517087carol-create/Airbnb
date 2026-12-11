@@ -1,7 +1,7 @@
 /**
  * 생성 파일 — 직접 고치지 마세요. `pnpm ds:tokens` 로 다시 만듭니다.
  * 학생 팔레트: 선언/승인 역할만 적용
- * Figma: 학생 Figma / source babee467742c2317
+ * Figma: 학생 Figma / source 6feed3d571740d92
  */
 @import "tailwindcss";
 
@@ -57,6 +57,7 @@
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;  /* synthesized 0.30 */
   --font-type-body-copy-12pt-regular: "SF Pro", var(--font-sans);
   --font-type-body-copy-12pt-semibold-underlined: "SF Pro", var(--font-sans);
+  --font-type-body-copy-13pt-regular: "SF Pro", var(--font-sans);
   --font-type-body-copy-13pt-semibold: "SF Pro", var(--font-sans);
   --font-type-body-copy-14pt-regular: "SF Pro", var(--font-sans);
   --font-type-body-copy-14pt-semibold: "SF Pro", var(--font-sans);
@@ -71,6 +72,7 @@
   --text-title: 20px;  /* synthesized 0.30 */
   --text-type-body-copy-12pt-regular: 12px;
   --text-type-body-copy-12pt-semibold-underlined: 12px;
+  --text-type-body-copy-13pt-regular: 13px;
   --text-type-body-copy-13pt-semibold: 13px;
   --text-type-body-copy-14pt-regular: 14px;
   --text-type-body-copy-14pt-semibold: 14px;
@@ -85,6 +87,7 @@
   --font-weight-regular: 400;  /* synthesized 0.30 */
   --font-weight-type-body-copy-12pt-regular: 400;
   --font-weight-type-body-copy-12pt-semibold-underlined: 590;
+  --font-weight-type-body-copy-13pt-regular: 400;
   --font-weight-type-body-copy-13pt-semibold: 590;
   --font-weight-type-body-copy-14pt-regular: 400;
   --font-weight-type-body-copy-14pt-semibold: 590;
@@ -95,6 +98,7 @@
   --font-weight-type-header-22pt-semibold: 590;
   --font-weight-type-mirco-text-10pt-semibold: 590;
   --gradient-card-1: url("data:image/svg+xml;utf8,<svg viewBox='0 0 325 51' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.785 -5.5463e-7 0.0000035344 72.091 -12.853 51)'><stop stop-color='rgba(211,55,83,1)' offset='0'/><stop stop-color='rgba(209,54,96,1)' offset='0.52835'/><stop stop-color='rgba(199,45,101,1)' offset='1'/></radialGradient></defs></svg>");
+  --gradient-part-1: url("data:image/svg+xml;utf8,<svg viewBox='0 0 325 51' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(33.785 -5.5463e-7 0.0000035344 72.091 -12.853 51)'><stop stop-color='rgba(211,55,83,1)' offset='0'/><stop stop-color='rgba(209,54,96,1)' offset='0.52835'/><stop stop-color='rgba(199,45,101,1)' offset='1'/></radialGradient></defs></svg>");
   --gradient-primary-buttons-1: url("data:image/svg+xml;utf8,<svg viewBox='0 0 520 47' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-51.451 4.7 -52 -571.44 517.01 0.0000072623)'><stop stop-color='rgba(199,45,101,1)' offset='0'/><stop stop-color='rgba(210,55,96,1)' offset='0.48442'/><stop stop-color='rgba(210,55,85,1)' offset='1'/></radialGradient></defs></svg>");
   --gradient-primary-buttons-2: url("data:image/svg+xml;utf8,<svg viewBox='0 0 91 48' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-9.0039 4.8 -9.1 -583.6 90.476 0.0000074169)'><stop stop-color='rgba(199,45,101,1)' offset='0'/><stop stop-color='rgba(210,55,96,1)' offset='0.48442'/><stop stop-color='rgba(210,55,85,1)' offset='1'/></radialGradient></defs></svg>");
   --gradient-primary-buttons-3: linear-gradient(90deg, rgb(235, 76, 96) 0%, rgb(235, 76, 96) 100%), url("data:image/svg+xml;utf8,<svg viewBox='0 0 488 47' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-48.285 4.7 -48.8 -571.44 485.19 0.0000072623)'><stop stop-color='rgba(199,45,101,1)' offset='0'/><stop stop-color='rgba(210,55,96,1)' offset='0.48442'/><stop stop-color='rgba(210,55,85,1)' offset='1'/></radialGradient></defs></svg>"), url("data:image/svg+xml;utf8,<svg viewBox='0 0 488 47' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-48.285 4.7 -48.8 -571.44 485.19 0.0000072623)'><stop stop-color='rgba(199,45,101,1)' offset='0'/><stop stop-color='rgba(210,55,96,1)' offset='0.48442'/><stop stop-color='rgba(210,55,85,1)' offset='1'/></radialGradient></defs></svg>");
@@ -103,6 +107,7 @@
   --gradient-primary-buttons-6: url("data:image/svg+xml;utf8,<svg viewBox='0 0 91 48' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(9.4599 -5.2201e-7 9.8964e-7 67.85 -3.5989 48)'><stop stop-color='rgba(211,55,83,1)' offset='0'/><stop stop-color='rgba(209,54,96,1)' offset='0.52835'/><stop stop-color='rgba(199,45,101,1)' offset='1'/></radialGradient></defs></svg>");
   --tracking-type-body-copy-12pt-regular: 0px;
   --tracking-type-body-copy-12pt-semibold-underlined: 0px;
+  --tracking-type-body-copy-13pt-regular: 0px;
   --tracking-type-body-copy-13pt-semibold: 0px;
   --tracking-type-body-copy-14pt-regular: 0px;
   --tracking-type-body-copy-14pt-semibold: 0px;

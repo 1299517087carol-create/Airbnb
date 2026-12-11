@@ -59,7 +59,7 @@
 .ds-reviews--scale {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 2);
+  gap: 8px;
 }
 
 .ds-reviews__rating-row {
@@ -68,38 +68,43 @@
 }
 
 .ds-reviews__category {
-  font-size: var(--text-body-2);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-normal);
-  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-text);
+  width: 174px;
+  flex-shrink: 0;
 }
 
 .ds-reviews__progress-container {
   display: flex;
   align-items: center;
-  gap: calc(var(--spacing) * 3);
-  flex: 1;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .ds-reviews__progress-bar {
-  width: calc(var(--spacing) * 26);
-  height: calc(var(--spacing) * 1);
+  width: 104px;
+  height: 4px;
   background: var(--color-neutral-04);
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   position: relative;
-  overflow: hidden;
 }
 
 .ds-reviews__progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
   height: 100%;
   background: var(--color-text);
-  border-radius: var(--radius-sm);
+  border-radius: 4px;
   transition: width var(--duration-normal) var(--ease-standard);
 }
 
 .ds-reviews__score {
-  font-size: var(--text-type-body-copy-12pt-regular);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-normal);
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 26px;
+  color: var(--color-text);
   white-space: nowrap;
 }

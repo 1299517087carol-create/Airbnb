@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vite";
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  stories: ["../src/**/*.stories.@(ts|tsx)", "../my-website/pages/**/*.stories.@(ts|tsx)"],
   addons: [
     "@storybook/addon-essentials", // autodocs 포함
     "@storybook/addon-designs", // parameters.design → Figma 패널

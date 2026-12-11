@@ -1,0 +1,64 @@
+/* Chip — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 5);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: calc(var(--spacing) * 12.5);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  min-width: calc(var(--spacing) * 15);
+  height: calc(var(--spacing) * 10);
+}
+
+.ds-chip:hover {
+  border-color: var(--color-text);
+}
+
+.ds-chip:active {
+  border-color: var(--color-text);
+  width: 53px;
+  height: 35.93px;
+  padding: 8.98px 17.97px;
+  border-radius: 44.92px;
+  border-width: 0.898px;
+}
+
+.ds-chip:focus-visible {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 var(--border-width-thin) var(--color-text);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5.5);
+  min-width: calc(var(--spacing) * 16.25);
+  height: calc(var(--spacing) * 11.5);
+}
+
+.ds-chip--selected {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-on-primary);
+}
+
+.ds-chip--selected:hover {
+  background: var(--color-neutral-08);
+  border-color: var(--color-neutral-08);
+}
+
+.ds-chip--selected:active {
+  background: var(--color-neutral-07);
+  border-color: var(--color-neutral-07);
+}
+
+.ds-chip--selected:focus-visible {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-on-primary);
+  box-shadow: 0 0 0 var(--border-width-thin) var(--color-text);
+}

@@ -87,16 +87,29 @@ export const NavigationBar = forwardRef<HTMLDivElement, NavigationBarProps>(func
             </button>
           </div>
           <div className="ds-navigation-bar__actions">
-            <button className="ds-navigation-bar__menu-btn" type="button" aria-label="Menu">
+            <button
+              className="ds-navigation-bar__menu-btn"
+              type="button"
+              aria-label="Menu"
+              onClick={() => console.log("Menu clicked")}
+            >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
-            <button className="ds-navigation-bar__profile-btn" type="button" aria-label="Profile">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
-                <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+            <button
+              className="ds-navigation-bar__profile-btn"
+              type="button"
+              aria-label="Profile"
+              onClick={() => console.log("Profile clicked")}
+            >
+              <span className="ds-navigation-bar__profile-avatar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
+                  <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>
+              <span className="ds-navigation-bar__profile-dot" />
             </button>
           </div>
         </div>
@@ -107,13 +120,13 @@ export const NavigationBar = forwardRef<HTMLDivElement, NavigationBarProps>(func
   if (variant === "stays") {
     return (
       <div ref={ref} className={classes} data-testid="ds-navigation-bar" {...rest}>
-        <div className="ds-navigation-bar__stays-content">
+        <div className="ds-navigation-bar__stays-inputs">
           <button
             className="ds-navigation-bar__stays-input"
             type="button"
             onClick={() => setLocation("Anywhere")}
           >
-            <span className="ds-navigation-bar__stays-label">Anywhere</span>
+            Anywhere
           </button>
           <span className="ds-navigation-bar__stays-separator" />
           <button
@@ -121,7 +134,7 @@ export const NavigationBar = forwardRef<HTMLDivElement, NavigationBarProps>(func
             type="button"
             onClick={() => setCheckIn("Any week")}
           >
-            <span className="ds-navigation-bar__stays-label">Any week</span>
+            Any week
           </button>
           <span className="ds-navigation-bar__stays-separator" />
           <button
@@ -131,22 +144,22 @@ export const NavigationBar = forwardRef<HTMLDivElement, NavigationBarProps>(func
           >
             <span className="ds-navigation-bar__stays-placeholder">Add guests</span>
           </button>
-          <button
-            className="ds-navigation-bar__stays-search-btn"
-            type="button"
-            aria-label="Search"
-            onClick={handleSearch}
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M11.5 11.5L14.5 14.5M13 7.5C13 10.5376 10.5376 13 7.5 13C4.46243 13 2 10.5376 2 7.5C2 4.46243 4.46243 2 7.5 2C10.5376 2 13 4.46243 13 7.5Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
         </div>
+        <button
+          className="ds-navigation-bar__stays-search-btn"
+          type="button"
+          aria-label="Search"
+          onClick={handleSearch}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M11.5 11.5L14.5 14.5M13 7.5C13 10.5376 10.5376 13 7.5 13C4.46243 13 2 10.5376 2 7.5C2 4.46243 4.46243 2 7.5 2C10.5376 2 13 4.46243 13 7.5Z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
       </div>
     );
   }

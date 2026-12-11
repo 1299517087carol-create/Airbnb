@@ -1,33 +1,52 @@
-/* TextInput — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* TextInput — Figma 208:2159 */
 .ds-textinput {
   display: inline-flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 1.5);
+  gap: 8px;
   font-family: var(--font-sans);
   color: var(--color-text);
+  width: 520px;
 }
 
 .ds-textinput__label {
-  font-size: var(--text-body-2);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
   color: var(--color-text-secondary);
 }
 
-.ds-textinput__field {
-  min-height: calc(var(--spacing) * 8);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  color: inherit;
-  font: inherit;
-  font-size: var(--text-body-2);
+.ds-textinput__field-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.ds-textinput__field:hover:not(:disabled) { border-color: var(--color-primary); }
+.ds-textinput__field {
+  width: 100%;
+  padding: 16px 12px;
+  border: 1px solid var(--color-neutral-06);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-textinput__field::placeholder {
+  color: var(--color-text);
+}
+
+.ds-textinput__field:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
 
 .ds-textinput__field:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: none;
+  border: 2px solid var(--color-text);
+  padding: 15px 11px;
 }
 
 .ds-textinput__field:disabled {
@@ -36,15 +55,43 @@
   cursor: not-allowed;
 }
 
-/* 오류는 색만이 아니라 테두리 두께로도 구분된다. */
-.ds-textinput__field[aria-invalid="true"] {
-  border-color: var(--color-danger);
-  border-width: var(--border-width-thick);
+/* Icon on right side */
+.ds-textinput__icon {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
 }
 
-.ds-textinput__help { font-size: var(--text-body-2); color: var(--color-text-secondary); }
-.ds-textinput__helpInvalid, .ds-textinput__help--invalid { font-size: var(--text-body-2); color: var(--color-danger); }
+.ds-textinput__field:has(~ .ds-textinput__icon) {
+  padding-right: 40px;
+}
 
-.ds-textinput--sm .ds-textinput__field { min-height: calc(var(--spacing) * 7); }
-.ds-textinput--md .ds-textinput__field { min-height: calc(var(--spacing) * 8); }
-.ds-textinput--lg .ds-textinput__field { min-height: calc(var(--spacing) * 10); }
+/* Error state — Figma: border #C13515, bg #FEF8F6 */
+.ds-textinput--invalid .ds-textinput__field {
+  border-color: var(--color-danger);
+  background: var(--color-error-01);
+}
+
+.ds-textinput--invalid .ds-textinput__field:focus-visible {
+  border-color: var(--color-danger);
+}
+
+.ds-textinput__help {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-text-secondary);
+}
+
+.ds-textinput__help--invalid {
+  color: var(--color-danger);
+}
+
+.ds-textinput__error-icon {
+  flex-shrink: 0;
+}

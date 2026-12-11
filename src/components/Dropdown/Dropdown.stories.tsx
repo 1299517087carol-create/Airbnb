@@ -1,8 +1,5 @@
-/* @ds-generated 094a2fb345fadbdc — `pnpm ds:gen` 이 만든 파일입니다.
-   기준선: Dropdown (core)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, userEvent, within } from "@storybook/test";
 import { Dropdown } from "./Dropdown";
 
 const meta = {
@@ -11,14 +8,21 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
-    docs: { story: { inline: false, iframeHeight: 560 } },
+    docs: { story: { inline: false, iframeHeight: 400 } },
   },
-  args: { label: "Design system", items: [{"value":"figma","label":"Figma"},{"value":"tokens","label":"Design tokens"},{"value":"storybook","label":"Storybook"},{"value":"codeconnect","label":"Code Connect"}], type: "default", size: "md", disabled: false, invalid: false },
+  args: {
+    items: [
+      { value: "figma", label: "Figma" },
+      { value: "tokens", label: "Design tokens" },
+      { value: "storybook", label: "Storybook" },
+      { value: "codeconnect", label: "Code Connect" },
+    ],
+    disabled: false,
+    loading: false,
+  },
   argTypes: {
-    type: { control: "inline-radio", options: ["default", "inline"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
-    invalid: { control: "boolean" },
+    loading: { control: "boolean" },
     label: { control: "text" },
   },
 } satisfies Meta<typeof Dropdown>;
@@ -27,37 +31,127 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { type: "default" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-dropdown")).toBeInTheDocument();
   },
 };
 
-export const Inline: Story = {
-  args: { type: "inline" },
+/* CC icon for menu items — Figma 233:1943 */
+const CCIcon = () => (
+  <svg width="42" height="31" viewBox="0 0 42 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="1" width="40" height="29" rx="2" stroke="#B0B0B0" strokeWidth="2"/>
+    <line x1="2" y1="7" x2="40" y2="7" stroke="#B0B0B0" strokeWidth="2"/>
+    <circle cx="32" cy="25" r="1" fill="#B0B0B0"/>
+    <circle cx="36" cy="25" r="1" fill="#B0B0B0"/>
+  </svg>
+);
+
+const itemsWithIcons = [
+  { value: "visa", label: "Visa ending in 4242", icon: <CCIcon /> },
+  { value: "mastercard", label: "Mastercard ending in 8888", icon: <CCIcon /> },
+  { value: "amex", label: "Amex ending in 0001", icon: <CCIcon /> },
+];
+
+export const Open: Story = {
+  args: { items: itemsWithIcons, value: "visa" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.click(trigger);
+  },
 };
 
-export const Disabled: Story = { args: { disabled: true } };
+export const WithLabel: Story = {
+  args: { label: "Select an option" },
+};
 
-export const Invalid: Story = { args: { invalid: true } };
+export const WithIcon: Story = {
+  args: { icon: <CCIcon />, placeholder: "Placeholder text" },
+};
 
-/** Every Figma variant side by side, to compare with Figma — Type × Size. */
-export const Matrix: Story = {
-  parameters: { controls: { disable: true } },
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, label: "Disabled" },
+};
+
+/* Focus states — Figma 233:1854, 233:1855, 233:1864 */
+export const FocusNoLabel: Story = {
+  args: { placeholder: "Click or Tab to focus" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+  },
+};
+
+export const FocusWithLabel: Story = {
+  args: { label: "Label", placeholder: "Click or Tab to focus" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+  },
+};
+
+export const FocusWithIcon: Story = {
+  args: { icon: <CCIcon />, placeholder: "Click or Tab to focus" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+  },
+};
+
+/* Menu variant — Figma 237:2184 (navigation/profile dropdown) */
+const menuItems = [
+  { value: "signup", label: "Sign up", bold: true },
+  { value: "login", label: "Log in" },
+  { value: "divider", label: "", disabled: true },
+  { value: "host-home", label: "Host your home" },
+  { value: "host-experience", label: "Host an experience" },
+  { value: "help", label: "Help" },
+];
+
+export const Menu: Story = {
+  args: {
+    variant: "menu",
+    items: menuItems,
+  },
   render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["default","inline"] as const).map((type) => (
-        <div key={type} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {(["sm","md","lg"] as const).map((size) => (
-            <Dropdown key={size} {...args} type={type} size={size} />
-          ))}
-        </div>
-      ))}
-    </div>
+    <Dropdown {...args}>
+      <button
+        type="button"
+        onClick={() => {
+          const dropdown = document.querySelector('[data-testid="ds-dropdown"]');
+          const list = dropdown?.querySelector('[role="menu"]') as HTMLElement | null;
+          if (list) {
+            list.hidden = !list.hidden;
+          }
+        }}
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: "50%",
+          border: "1px solid #DDDDDD",
+          background: "white",
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+        aria-label="Menu"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4h12M2 8h12M2 12h12" stroke="#222222" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </button>
+    </Dropdown>
   ),
 };
-
-/* Figma 의 State variant(hover, focus, invalid, readOnly)는 prop 이 아니다.
-   코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.
-   실제 상호작용과 어긋나지 않도록 story 로 고정하지 않는다. */

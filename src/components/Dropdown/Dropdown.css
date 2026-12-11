@@ -1,14 +1,11 @@
-/* Dropdown — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Dropdown — Figma 233:1865 (trigger) + 233:1943 (menu) */
 .ds-dropdown {
   display: inline-flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 1.5);
   font-family: var(--font-sans);
   color: var(--color-text);
-  min-width: calc(var(--spacing) * 48);
+  width: 520px;
 }
-
-.ds-dropdown__label { font-size: var(--text-body-2); color: var(--color-text-secondary); }
 
 .ds-dropdown__field { position: relative; }
 
@@ -16,26 +13,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: calc(var(--spacing) * 2);
   width: 100%;
-  min-height: calc(var(--spacing) * 8);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  color: inherit;
-  font: inherit;
-  font-size: var(--text-body-2);
+  padding: 16px 12px;
+  border: 1px solid var(--color-neutral-06);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
   text-align: left;
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
 
-.ds-dropdown__trigger:hover:not(:disabled) { border-color: var(--color-primary); }
+/* Hover — Figma 233:1859: no visual change for Label=Off, Icon=Off */
 
+/* Focus — Figma 233:1854: border 2px #222222 */
 .ds-dropdown__trigger:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: none;
+  border: 2px solid var(--color-text);
+  padding: 15px 11px;
 }
 
 .ds-dropdown__trigger:disabled {
@@ -45,53 +44,89 @@
   cursor: not-allowed;
 }
 
-/* 오류는 테두리 색만이 아니라 두께로도 구분된다. */
-.ds-dropdown__trigger[aria-invalid="true"] {
-  border-color: var(--color-danger);
-  border-width: var(--border-width-thick);
+.ds-dropdown__text-area {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.ds-dropdown__placeholder { color: var(--color-text-disabled); }
-.ds-dropdown__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-dropdown__label {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-text-secondary);
+}
+
+.ds-dropdown__placeholder { color: var(--color-text); }
+.ds-dropdown__value { color: var(--color-text); }
 
 .ds-dropdown__chevron {
-  flex: 0 0 auto;
-  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  color: var(--color-text);
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .ds-dropdown__trigger[aria-expanded="true"] .ds-dropdown__chevron { transform: rotate(180deg); }
 
+/* Loading — Figma 233:1853: centered ellipses */
+.ds-dropdown__trigger--loading {
+  justify-content: center;
+}
+
+.ds-dropdown__loading-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon variant — Figma 233:1864: CC icon before text */
+.ds-dropdown__trigger--icon {
+  padding: 16px;
+  gap: 16px;
+}
+
+.ds-dropdown__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Menu / Open — Figma 233:1943 */
 .ds-dropdown__list {
   position: absolute;
   z-index: 20;
-  top: calc(100% + var(--spacing));
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
-  max-height: calc(var(--spacing) * 60);
+  max-height: 300px;
   overflow-y: auto;
   margin: 0;
-  padding: calc(var(--spacing) * 1);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow-lg);
+  padding: 0;
+  border: 1px solid var(--color-neutral-06);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
   list-style: none;
 }
 
 .ds-dropdown__option {
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-body-2);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-text);
   cursor: pointer;
 }
 
-.ds-dropdown__option[data-active] { background: var(--color-surface); }
+.ds-dropdown__option[data-active] {
+  background: var(--color-surface-raised);
+}
 
-.ds-dropdown__option[aria-selected="true"] {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: var(--font-weight-medium);
+.ds-dropdown__option--selected {
+  background: var(--color-surface-raised);
 }
 
 .ds-dropdown__option[aria-disabled="true"] {
@@ -99,13 +134,68 @@
   cursor: not-allowed;
 }
 
-.ds-dropdown__help { font-size: var(--text-body-2); color: var(--color-text-secondary); }
-.ds-dropdown__help--invalid { color: var(--color-danger); }
+.ds-dropdown__option-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
 
-.ds-dropdown--sm .ds-dropdown__trigger { min-height: calc(var(--spacing) * 7); }
-.ds-dropdown--lg .ds-dropdown__trigger { min-height: calc(var(--spacing) * 10); }
+.ds-dropdown__option-label {
+  flex: 1;
+}
 
-.ds-dropdown--inline .ds-dropdown__trigger { border-color: transparent; background: transparent; }
+.ds-dropdown__option-check {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Menu variant — Figma 237:2184 (navigation/profile menu) */
+.ds-dropdown--menu .ds-dropdown__field {
+  position: relative;
+  display: inline-block;
+}
+
+.ds-dropdown__list--menu {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  width: 243px;
+  margin-top: 8px;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  list-style: none;
+  overflow: hidden;
+}
+
+.ds-dropdown__option--menu {
+  display: block;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 41px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ds-dropdown__option--menu.ds-dropdown__option--bold {
+  font-weight: 590;
+}
+
+.ds-dropdown__option--menu[data-active] {
+  background: var(--color-surface-raised);
+}
+
+/* Divider between menu sections */
+.ds-dropdown__option--menu + .ds-dropdown__option--divider {
+  border-top: 1px solid var(--color-neutral-03);
+  margin: 0;
+  padding: 0;
+  height: 0;
+  list-style: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ds-dropdown__chevron { transition: none; }

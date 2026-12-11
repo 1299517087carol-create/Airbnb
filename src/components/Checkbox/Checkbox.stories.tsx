@@ -30,6 +30,12 @@ export const Default: Story = {
   },
 };
 
+export const Small: Story = { args: { size: "small", label: "Shared room" } };
+
+export const MediumWithSubText: Story = {
+  args: { size: "medium", label: "Shared room", subText: "A sleeping space and common areas that may be shared with others" },
+};
+
 export const Indeterminate: Story = { args: { indeterminate: true } };
 
 export const Invalid: Story = { args: { invalid: true } };

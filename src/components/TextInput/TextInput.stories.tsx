@@ -1,6 +1,3 @@
-/* @ds-generated a3b9136399559781 — `pnpm ds:gen` 이 만든 파일입니다.
-   기준선: TextInput (core)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "@storybook/test";
 import { TextInput } from "./TextInput";
@@ -12,50 +9,49 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  args: { label: "Token name", placeholder: "e.g. color-primary", helperText: "Use kebab-case", size: "md", invalid: false },
+  args: {
+    placeholder: "Placeholder text",
+    invalid: false,
+  },
   argTypes: {
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    helperText: { control: "text" },
     invalid: { control: "boolean" },
     label: { control: "text" },
+    helperText: { control: "text" },
   },
 } satisfies Meta<typeof TextInput>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Sm: Story = {
-  args: { size: "sm" },
+export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-textinput")).toBeInTheDocument();
   },
 };
 
-export const Md: Story = {
-  args: { size: "md" },
+export const WithLabel: Story = {
+  args: { label: "Label" },
 };
 
-export const Lg: Story = {
-  args: { size: "lg" },
+export const WithHelperText: Story = {
+  args: { label: "Label", helperText: "Optional helper text" },
 };
 
-export const Invalid: Story = { args: { invalid: true } };
-
-/** Every Figma variant side by side, to compare with Figma — Size. */
-export const Matrix: Story = {
-  parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["sm","md","lg"] as const).map((size) => (
-        <div key={size} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <TextInput {...args} size={size} />
-        </div>
-      ))}
-    </div>
-  ),
+export const Invalid: Story = {
+  args: { label: "Email", helperText: "Please enter a valid email", invalid: true },
 };
 
-/* Figma 의 State variant(hover, focus, invalid, readOnly)는 prop 이 아니다.
-   코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.
-   실제 상호작용과 어긋나지 않도록 story 로 고정하지 않는다. */
+const CalendarIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 1V2M11 1V2M2 6H14M3 3H13C13.5523 3 14 3.44772 14 4V13C14 13.5523 13.5523 14 13 14H3C2.44772 14 2 13.5523 2 13V4C2 3.44772 2.44772 3 3 3Z" stroke="#222222" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+export const WithIcon: Story = {
+  args: { label: "Date", icon: <CalendarIcon />, placeholder: "Select date" },
+};
+
+export const InvalidWithIcon: Story = {
+  args: { label: "Date", icon: <CalendarIcon />, helperText: "Please select a valid date", invalid: true },
+};

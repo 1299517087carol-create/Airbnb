@@ -3,47 +3,32 @@ import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import "./Dropdown.css";
 import { useText } from "../../lib/i18n";
 
-export type DropdownType = "default" | "inline";
-export type DropdownSize = "sm" | "md" | "lg";
+export type DropdownVariant = "select" | "menu";
 
 export interface DropdownOption {
   value: string;
   label: string;
   disabled?: boolean;
+  icon?: ReactNode;
+  bold?: boolean;
 }
 
-// div 의 defaultValue 는 string | number | readonly string[] 이라 우리 string 과 충돌한다.
 export interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue"> {
-  /** Figma: Type */
-  type?: DropdownType;
-  /** Figma: Size */
-  size?: DropdownSize;
-  /** Figma: Disabled */
+  variant?: DropdownVariant;
   disabled?: boolean;
-  /** Figma: Invalid */
-  invalid?: boolean;
+  loading?: boolean;
   label?: string;
+  icon?: ReactNode;
   items?: DropdownOption[];
   value?: string;
   defaultValue?: string;
   placeholder?: string;
-  helperText?: string;
-  /** Not named onSelect, because onSelect is already a native DOM event and can't be used. */
   onValueChange?: (value: string) => void;
   children?: ReactNode;
 }
 
-/**
- * A custom-built dropdown for picking one option.
- *
- * Follows the WAI-ARIA combobox + listbox pattern. If a native `select` can do the job, use `Select` —
- * the native one works much better on mobile. Use this one only when the options need formatting.
- *
- * Focus stays on the trigger, and `aria-activedescendant` points to the active option.
- * If focus moved to each option, screen readers would announce it as if you had left the list.
- */
 export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropdown(
-  { type = "default", size = "md", disabled = false, invalid = false, label, items = [], value, defaultValue, placeholder: placeholderProp, helperText, onValueChange, className, children, ...rest },
+  { variant = "select", disabled = false, loading = false, label, icon, items = [], value, defaultValue, placeholder: placeholderProp, onValueChange, className, children, ...rest },
   ref,
 ) {
   const t = useText();
@@ -68,7 +53,6 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
     trigger.current?.focus();
   };
 
-  // 바깥을 누르면 닫는다. 열려 있을 때만 듣는다.
   useEffect(() => {
     if (!open) return undefined;
     const onDown = (e: MouseEvent) => {
@@ -86,7 +70,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled) return;
+    if (disabled || loading) return;
     if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
       setOpen(true);
@@ -104,63 +88,107 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
     else if (e.key === "Tab") setOpen(false);
   };
 
-  const classes = ["ds-dropdown", `ds-dropdown--${type}`, `ds-dropdown--${size}`, className].filter(Boolean).join(" ");
+  const classes = ["ds-dropdown", `ds-dropdown--${variant}`, className].filter(Boolean).join(" ");
   const listId = `${base}-list`;
   const labelId = `${base}-label`;
-  const helpId = `${base}-help`;
 
+  // Menu variant (navigation menu)
+  if (variant === "menu") {
+    return (
+      <div ref={ref} className={classes} data-testid="ds-dropdown" {...rest}>
+        <div ref={root} className="ds-dropdown__field">
+          {children}
+          <ul id={listId} role="menu" className="ds-dropdown__list ds-dropdown__list--menu" hidden={!open}>
+            {items.map((option, i) => (
+              <li
+                key={option.value}
+                id={`${base}-o-${i}`}
+                role="menuitem"
+                className={`ds-dropdown__option ds-dropdown__option--menu${option.bold ? " ds-dropdown__option--bold" : ""}`}
+                aria-disabled={option.disabled || undefined}
+                data-active={i === activeIndex || undefined}
+                onMouseDown={(e) => { e.preventDefault(); choose(i); }}
+                onMouseEnter={() => setActiveIndex(i)}
+              >
+                {option.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
+  // Select variant (form dropdown)
   return (
     <div ref={ref} className={classes} data-testid="ds-dropdown" aria-disabled={disabled || undefined} {...rest}>
-      {label ? <span id={labelId} className="ds-dropdown__label">{label}</span> : null}
       <div ref={root} className="ds-dropdown__field">
         <button
           type="button"
           ref={trigger}
-          className="ds-dropdown__trigger"
+          className={`ds-dropdown__trigger${loading ? " ds-dropdown__trigger--loading" : ""}${icon ? " ds-dropdown__trigger--icon" : ""}`}
           role="combobox"
           aria-expanded={open}
           aria-haspopup="listbox"
           aria-controls={listId}
           aria-labelledby={label ? labelId : undefined}
-          aria-invalid={invalid || undefined}
-          aria-describedby={helperText ? helpId : undefined}
           aria-activedescendant={open && activeIndex >= 0 ? `${base}-o-${activeIndex}` : undefined}
-          disabled={disabled}
+          aria-busy={loading || undefined}
+          disabled={disabled || loading}
           onClick={() => setOpen((v) => !v)}
           onKeyDown={onKeyDown}
         >
-          <span className={current ? "ds-dropdown__value" : "ds-dropdown__placeholder"}>
-            {current?.label ?? placeholder}
-          </span>
-          <svg className="ds-dropdown__chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden focusable="false">
-            <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          {loading ? (
+            <span className="ds-dropdown__loading-dots">
+              <svg width="36" height="8" viewBox="0 0 36 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="4" cy="4" r="4" fill="white"/>
+                <circle cx="18" cy="4" r="4" fill="#B0B0B0"/>
+                <circle cx="32" cy="4" r="4" fill="#222222"/>
+              </svg>
+            </span>
+          ) : (
+            <>
+              {icon && <span className="ds-dropdown__icon">{icon}</span>}
+              <span className="ds-dropdown__text-area">
+                {label && <span id={labelId} className="ds-dropdown__label">{label}</span>}
+                <span className={current ? "ds-dropdown__value" : "ds-dropdown__placeholder"}>
+                  {current?.label ?? placeholder}
+                </span>
+              </span>
+              <svg className="ds-dropdown__chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden focusable="false">
+                <path d="M2.66667 6L8 11.3333L13.3333 6" stroke="currentColor" strokeWidth="1.77778" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </>
+          )}
         </button>
 
         <ul id={listId} role="listbox" className="ds-dropdown__list" aria-labelledby={label ? labelId : undefined} hidden={!open}>
-          {items.map((option, i) => (
-            <li
-              key={option.value}
-              id={`${base}-o-${i}`}
-              role="option"
-              className="ds-dropdown__option"
-              aria-selected={option.value === selected}
-              aria-disabled={option.disabled || undefined}
-              data-active={i === activeIndex || undefined}
-              // 포커스를 옮기지 않으므로 mousedown 으로 처리한다(blur 보다 먼저 일어난다).
-              onMouseDown={(e) => { e.preventDefault(); choose(i); }}
-              onMouseEnter={() => setActiveIndex(i)}
-            >
-              {option.label}
-            </li>
-          ))}
+          {items.map((option, i) => {
+            const isSelected = option.value === selected;
+            return (
+              <li
+                key={option.value}
+                id={`${base}-o-${i}`}
+                role="option"
+                className={`ds-dropdown__option${isSelected ? " ds-dropdown__option--selected" : ""}`}
+                aria-selected={isSelected}
+                aria-disabled={option.disabled || undefined}
+                data-active={i === activeIndex || undefined}
+                onMouseDown={(e) => { e.preventDefault(); choose(i); }}
+                onMouseEnter={() => setActiveIndex(i)}
+              >
+                {option.icon && <span className="ds-dropdown__option-icon">{option.icon}</span>}
+                <span className="ds-dropdown__option-label">{option.label}</span>
+                {isSelected && (
+                  <svg className="ds-dropdown__option-check" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.2L5.5 12.7C5.11 12.31 4.49 12.31 4.1 12.7C3.71 13.09 3.71 13.71 4.1 14.1L8.29 18.29C8.68 18.68 9.31 18.68 9.7 18.29L20.3 7.7C20.69 7.31 20.69 6.69 20.3 6.3C19.91 5.91 19.29 5.91 18.9 6.3L9 16.2Z" fill="#5E5E5E"/>
+                  </svg>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
-      {helperText ? (
-        <span id={helpId} className={invalid ? "ds-dropdown__help ds-dropdown__help--invalid" : "ds-dropdown__help"}>
-          {helperText}
-        </span>
-      ) : null}
       {children}
     </div>
   );

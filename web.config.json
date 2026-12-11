@@ -1,7 +1,19 @@
 {
-  "schema_version": 1,
-  "entry": null,
-  "title": null,
+  "schema_version": 2,
+  "title": "Weekend Stays",
   "locale": "en",
-  "routes": []
+  "pages": [
+    {
+      "name": "Home",
+      "path": "/",
+      "title": "Weekend Stays",
+      "entry": "my-website/pages/HomePage.tsx"
+    },
+    {
+      "name": "StayDetails",
+      "path": "/stay",
+      "title": "Stay details · Weekend Stays",
+      "entry": "my-website/pages/StayDetailsPage.tsx"
+    }
+  ]
 }

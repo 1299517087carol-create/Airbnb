@@ -1,7 +1,7 @@
 {
   "level": "L2a",
-  "sourceHash": "babee467742c2317",
-  "generatedAt": "2026-11-25T19:49:11.056Z",
+  "sourceHash": "6feed3d571740d92",
+  "generatedAt": "2026-12-11T09:06:05.888Z",
   "ownership": {
     "tokenValue": "figma",
     "tokenName": "figma",
@@ -194,6 +194,12 @@
       "layer": "layout",
       "confidence": 0.5,
       "reason": "텍스트 스타일 \"Mirco Text/10pt Semibold\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
+    },
+    {
+      "name": "type-body-copy-13pt-regular",
+      "layer": "layout",
+      "confidence": 0.5,
+      "reason": "텍스트 스타일 \"Body Copy/13pt Regular\" 의 줄높이 단위를 알 수 없어 줄높이는 넣지 않았습니다(퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다.)."
     }
   ],
   "tokens": {
@@ -358,6 +364,11 @@
       "reason": "기존/가져온 비색상 layout 값"
     },
     "GRADIENT:card-1": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "기존/가져온 비색상 layout 값"
+    },
+    "GRADIENT:part-1": {
       "source": "declared",
       "confidence": 1,
       "reason": "기존/가져온 비색상 layout 값"
@@ -676,6 +687,26 @@
       "source": "declared",
       "confidence": 1,
       "reason": "Figma 텍스트 스타일 \"Mirco Text/10pt Semibold\""
+    },
+    "FONT_SIZE:type-body-copy-13pt-regular": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
+    },
+    "FONT_WEIGHT:type-body-copy-13pt-regular": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
+    },
+    "FONT_FAMILY:type-body-copy-13pt-regular": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
+    },
+    "LETTER_SPACING:type-body-copy-13pt-regular": {
+      "source": "declared",
+      "confidence": 1,
+      "reason": "Figma 텍스트 스타일 \"Body Copy/13pt Regular\""
     },
     "COLOR:bg": {
       "source": "human",

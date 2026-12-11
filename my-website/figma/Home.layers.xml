@@ -1,0 +1,13 @@
+Currently selected nodes:
+- 351:3022: Home page
+
+
+<frame id="351:3022" name="Home page" x="252" y="94" width="1440" height="2826">
+  <instance id="378:4740" name="FAQ / Desktop" x="1" y="2020" width="1440" height="806" />
+  <frame id="378:4666" name="Main area" x="-19" y="52" width="1485" height="1890">
+    <symbol id="378:4665" name="Main area=Default" x="20" y="20" width="1445" height="1850" />
+  </frame>
+  <instance id="359:2657" name="Navigation" x="0" y="-1" width="1440" height="81" />
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that
