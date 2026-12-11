@@ -2,29 +2,6 @@
 
 > **Note for the AI:** Text inside `<!-- -->` is only help and examples for the student. It is not part of this plan. Never use it as a fact. Use only what is written outside it.
 
-<!--
-HOW TO USE THIS FILE
-1. Put this file in my-docs/inbox/.
-2. Write your answers after the colons ( : ) and on the empty lines. One thing per line.
-3. Not sure? Leave it empty. The AI will ask you.
-4. In the Qwen chat, ask: "Organize my documents into specs."
-
-ANOTHER WAY: ONE FILE PER PAGE
-You can also make one file for each page, for example page-1-home.md and later page-2-stay.md.
-- Write only the pages that are ready. Delete the empty blocks of the other pages
-  (empty lines become questions, and the website waits until no questions are left).
-  If the AI asks about other pages, choose "Leave it out for now".
-- When the Figma of the next page is ready, copy this file, fill in only that page,
-  put it in my-docs/inbox/ and ask in a new chat: "I changed my documents. Update my specs."
-  The AI reads only the new or changed files.
-- Then ask: "Make my website from my specs." The AI adds the new page and keeps the pages you already have.
-- Use a new page name and address. Don't use one you already have.
-
-The grey boxes like this one are help and examples. You can leave them. The AI doesn't use them.
-The examples are a made-up site called "Weekend Stays", made with the class Figma file (Airbnb UI Kit).
-Don't write real names, phone numbers or passwords. Your site can become public.
--->
-
 ## 1. What pages are you building?
 
 - Page 2: Listing Detail
