@@ -342,6 +342,10 @@
 }
 
 /* Other Rooms */
+.stay-details-page__other-rooms-section {
+  margin-bottom: 80px;
+}
+
 .stay-details-page__rooms-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
