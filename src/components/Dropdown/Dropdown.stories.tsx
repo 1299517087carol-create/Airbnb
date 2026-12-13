@@ -21,6 +21,7 @@ const meta = {
     loading: false,
   },
   argTypes: {
+    variant: { control: "inline-radio", options: ["select", "menu"] },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
     label: { control: "text" },
@@ -30,14 +31,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/* Select variant — Figma 233:1865 (Drop Down) */
 export const Default: Story = {
+  args: { variant: "select" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-dropdown")).toBeInTheDocument();
   },
 };
 
-/* CC icon for menu items — Figma 233:1943 */
+/* CC icon for dropdown items — Figma 233:1943 */
 const CCIcon = () => (
   <svg width="42" height="31" viewBox="0 0 42 31" fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect x="1" y="1" width="40" height="29" rx="2" stroke="#B0B0B0" strokeWidth="2"/>
@@ -53,34 +56,34 @@ const itemsWithIcons = [
   { value: "amex", label: "Amex ending in 0001", icon: <CCIcon /> },
 ];
 
-export const Open: Story = {
-  args: { items: itemsWithIcons, value: "visa" },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("combobox");
-    await userEvent.click(trigger);
-  },
+/* Select variant with icons — Figma 233:1943 (Menu / Open) */
+export const WithIcons: Story = {
+  args: { variant: "select", items: itemsWithIcons, value: "visa" },
 };
 
+/* Label=On — Figma 233:1857 */
 export const WithLabel: Story = {
-  args: { label: "Select an option" },
+  args: { variant: "select", label: "Select an option" },
 };
 
+/* Icon=On — Figma 233:1858 */
 export const WithIcon: Story = {
-  args: { icon: <CCIcon />, placeholder: "Placeholder text" },
+  args: { variant: "select", icon: <CCIcon />, placeholder: "Placeholder text" },
 };
 
+/* Loading — Figma 233:1853 */
 export const Loading: Story = {
-  args: { loading: true },
+  args: { variant: "select", loading: true },
 };
 
+/* Disabled */
 export const Disabled: Story = {
-  args: { disabled: true, label: "Disabled" },
+  args: { variant: "select", disabled: true, label: "Disabled" },
 };
 
 /* Focus states — Figma 233:1854, 233:1855, 233:1864 */
 export const FocusNoLabel: Story = {
-  args: { placeholder: "Click or Tab to focus" },
+  args: { variant: "select", placeholder: "Click or Tab to focus" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("combobox");
@@ -90,7 +93,7 @@ export const FocusNoLabel: Story = {
 };
 
 export const FocusWithLabel: Story = {
-  args: { label: "Label", placeholder: "Click or Tab to focus" },
+  args: { variant: "select", label: "Label", placeholder: "Click or Tab to focus" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("combobox");
@@ -100,7 +103,7 @@ export const FocusWithLabel: Story = {
 };
 
 export const FocusWithIcon: Story = {
-  args: { icon: <CCIcon />, placeholder: "Click or Tab to focus" },
+  args: { variant: "select", icon: <CCIcon />, placeholder: "Click or Tab to focus" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("combobox");
@@ -109,7 +112,7 @@ export const FocusWithIcon: Story = {
   },
 };
 
-/* Menu variant — Figma 237:2184 (navigation/profile dropdown) */
+/* Menu variant — Figma 237:2184 (Drop down / Open - navigation/profile menu) */
 const menuItems = [
   { value: "signup", label: "Sign up", bold: true },
   { value: "login", label: "Log in" },

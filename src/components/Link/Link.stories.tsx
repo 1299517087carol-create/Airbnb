@@ -1,6 +1,3 @@
-/* @ds-generated bdf1c6cef5079ffb — `pnpm ds:gen` 이 만든 파일입니다.
-   기준선: Link (core)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "@storybook/test";
 import { Link } from "./Link";
@@ -12,43 +9,46 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  args: { href: "#", children: "Learn more about token tiers", variant: "default", size: "md", disabled: false, external: false },
+  args: { href: "#", children: "Learn more", type: "subtle", size: "medium" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["default", "inline"] },
-    size: { control: "inline-radio", options: ["sm", "md"] },
-    disabled: { control: "boolean" },
-    external: { control: "boolean" },
+    type: { control: "inline-radio", options: ["subtle", "legal"] },
+    size: { control: "inline-radio", options: ["medium", "small"] },
+    hasIcon: { control: "boolean" },
   },
 } satisfies Meta<typeof Link>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { variant: "default" },
+/* Subtle Link — Figma 238:2310, 238:2325 */
+export const SubtleMedium: Story = {
+  args: { type: "subtle", size: "medium", children: "Show more" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-link")).toBeInTheDocument();
   },
 };
 
-export const Inline: Story = {
-  args: { variant: "inline" },
+export const SubtleSmall: Story = {
+  args: { type: "subtle", size: "small", children: "Show" },
 };
 
-export const Disabled: Story = {
-  args: { disabled: true },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const link = canvas.getByTestId("ds-link");
-    await expect(link).toHaveAttribute("aria-disabled", "true");
-  },
+export const SubtleWithIcon: Story = {
+  args: { type: "subtle", size: "medium", hasIcon: true, children: "Learn more" },
 };
 
-export const External: Story = { args: { external: true } };
+/* Legal Link — Figma 238:2329 */
+export const Legal: Story = {
+  args: { type: "legal", size: "small", children: "Cleaning fee" },
+};
 
+export const LegalWithIcon: Story = {
+  args: { type: "legal", size: "small", hasIcon: true, children: "Terms of service" },
+};
+
+/* Focus state */
 export const Focus: Story = {
-  args: { variant: "default" },
+  args: { type: "subtle", size: "medium", children: "Focus me" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const link = canvas.getByTestId("ds-link");
@@ -56,23 +56,3 @@ export const Focus: Story = {
     await expect(link).toHaveFocus();
   },
 };
-
-/** Every Figma variant side by side, to compare with Figma — Variant × Size. */
-export const Matrix: Story = {
-  parameters: { controls: { disable: true } },
-  render: (args) => (
-    <div style={{ display: "grid", gap: 16 }}>
-      {(["default","inline"] as const).map((variant) => (
-        <div key={variant} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {(["sm","md"] as const).map((size) => (
-            <Link key={size} {...args} variant={variant} size={size} />
-          ))}
-        </div>
-      ))}
-    </div>
-  ),
-};
-
-/* Figma 의 State variant(hover, active, focus, visited)는 prop 이 아니다.
-   코드에서는 CSS 의사클래스(:hover/:active/:focus-visible)와 disabled 속성이 처리한다.
-   실제 상호작용과 어긋나지 않도록 story 로 고정하지 않는다. */

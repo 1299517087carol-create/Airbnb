@@ -1,4 +1,4 @@
-/* Dropdown — Figma 233:1865 (trigger) + 233:1943 (menu) */
+/* Dropdown — Figma 233:1865 (trigger) + 233:1943 (menu) + 237:2184 (nav menu) */
 .ds-dropdown {
   display: inline-flex;
   flex-direction: column;
@@ -27,8 +27,6 @@
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
-
-/* Hover — Figma 233:1859: no visual change for Label=Off, Icon=Off */
 
 /* Focus — Figma 233:1854: border 2px #222222 */
 .ds-dropdown__trigger:focus-visible {
@@ -91,7 +89,7 @@
   flex-shrink: 0;
 }
 
-/* Menu / Open — Figma 233:1943 */
+/* Select variant list — Figma 233:1943 */
 .ds-dropdown__list {
   position: absolute;
   z-index: 20;
@@ -150,6 +148,10 @@
 }
 
 /* Menu variant — Figma 237:2184 (navigation/profile menu) */
+.ds-dropdown--menu {
+  width: auto;
+}
+
 .ds-dropdown--menu .ds-dropdown__field {
   position: relative;
   display: inline-block;
@@ -186,15 +188,6 @@
 
 .ds-dropdown__option--menu[data-active] {
   background: var(--color-surface-raised);
-}
-
-/* Divider between menu sections */
-.ds-dropdown__option--menu + .ds-dropdown__option--divider {
-  border-top: 1px solid var(--color-neutral-03);
-  margin: 0;
-  padding: 0;
-  height: 0;
-  list-style: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -23,6 +23,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/* Status=Default, Label=off, Helper Text=off, Icon=off */
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -30,16 +31,19 @@ export const Default: Story = {
   },
 };
 
+/* Status=Default, Label=on, Helper Text=off, Icon=off */
 export const WithLabel: Story = {
   args: { label: "Label" },
 };
 
-export const WithHelperText: Story = {
+/* Status=Default, Label=on, Helper Text=on, Icon=off */
+export const WithLabelAndHelperText: Story = {
   args: { label: "Label", helperText: "Optional helper text" },
 };
 
-export const Invalid: Story = {
-  args: { label: "Email", helperText: "Please enter a valid email", invalid: true },
+/* Status=Default, Label=off, Helper Text=on, Icon=off */
+export const WithHelperTextOnly: Story = {
+  args: { helperText: "Optional helper text" },
 };
 
 const CalendarIcon = () => (
@@ -48,10 +52,90 @@ const CalendarIcon = () => (
   </svg>
 );
 
+/* Status=Default, Label=on, Helper Text=off, Icon=on */
 export const WithIcon: Story = {
   args: { label: "Date", icon: <CalendarIcon />, placeholder: "Select date" },
 };
 
-export const InvalidWithIcon: Story = {
-  args: { label: "Date", icon: <CalendarIcon />, helperText: "Please select a valid date", invalid: true },
+/* Status=Default, Label=on, Helper Text=on, Icon=on */
+export const WithLabelHelperTextAndIcon: Story = {
+  args: { label: "Date", icon: <CalendarIcon />, helperText: "Select your check-in date", placeholder: "Select date" },
+};
+
+/* Status=Default, Label=off, Helper Text=on, Icon=on */
+export const WithHelperTextAndIcon: Story = {
+  args: { icon: <CalendarIcon />, helperText: "Select your check-in date", placeholder: "Select date" },
+};
+
+/* Status=Default, Label=off, Helper Text=off, Icon=on */
+export const WithIconOnly: Story = {
+  args: { icon: <CalendarIcon />, placeholder: "Select date" },
+};
+
+/* Status=Error, Label=on, Helper Text=on, Icon=off */
+export const Error: Story = {
+  args: { label: "Email", helperText: "Please enter a valid email", invalid: true },
+};
+
+/* Status=Error, Label=on, Helper Text=on, Icon=on */
+export const ErrorWithIcon: Story = {
+  args: { label: "Date", icon: <CalendarIcon />, helperText: "Please select a valid date", invalid: true, placeholder: "Select date" },
+};
+
+/* Status=Error, Label=on, Helper Text=on, Icon=off (no label) */
+export const ErrorWithHelperTextOnly: Story = {
+  args: { helperText: "Please enter a valid email", invalid: true },
+};
+
+/* All variants matrix */
+export const Matrix: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, maxWidth: 1200 }}>
+      {/* Label=off, Helper=off */}
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=off, Helper=off, Icon=off</p>
+        <TextInput placeholder="Placeholder" />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=off, Helper=off, Icon=on</p>
+        <TextInput icon={<CalendarIcon />} placeholder="Select date" />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=on, Helper=off, Icon=off</p>
+        <TextInput label="Label" placeholder="Placeholder" />
+      </div>
+      {/* Label=on, Helper=off */}
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=on, Helper=off, Icon=on</p>
+        <TextInput label="Date" icon={<CalendarIcon />} placeholder="Select date" />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=off, Helper=on, Icon=off</p>
+        <TextInput helperText="Helper text" placeholder="Placeholder" />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=off, Helper=on, Icon=on</p>
+        <TextInput icon={<CalendarIcon />} helperText="Helper text" placeholder="Select date" />
+      </div>
+      {/* Label=on, Helper=on */}
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=on, Helper=on, Icon=off</p>
+        <TextInput label="Label" helperText="Helper text" placeholder="Placeholder" />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8 }}>Label=on, Helper=on, Icon=on</p>
+        <TextInput label="Date" icon={<CalendarIcon />} helperText="Helper text" placeholder="Select date" />
+      </div>
+      {/* Error states */}
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8, color: "#C13515" }}>Error, Label=on, Helper=on</p>
+        <TextInput label="Email" helperText="Invalid email" invalid />
+      </div>
+      <div>
+        <p style={{ fontSize: 12, marginBottom: 8, color: "#C13515" }}>Error, Label=on, Helper=on, Icon=on</p>
+        <TextInput label="Date" icon={<CalendarIcon />} helperText="Invalid date" invalid placeholder="Select date" />
+      </div>
+    </div>
+  ),
 };

@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["default", "sleep", "reservation", "confirmation", "discount", "map"],
+      options: ["default", "sleep", "reservation", "confirmation"],
     },
   },
 } satisfies Meta<typeof Card>;
@@ -107,70 +107,5 @@ export const Confirmation: Story = {
     const canvas = within(canvasElement);
     const card = canvas.getByTestId("ds-card");
     await expect(card).toBeInTheDocument();
-  },
-};
-
-export const Discount: Story = {
-  args: {
-    variant: "discount",
-    title: "Discount Card",
-    price: "$120",
-    originalPrice: "$289",
-    rating: 4.75,
-    reviews: 484,
-    onFavoriteClick: fn(),
-  },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-    const card = canvas.getByTestId("ds-card");
-    await expect(card).toBeInTheDocument();
-
-    const heartButton = canvas.getByTestId("ds-card-heart");
-    await userEvent.click(heartButton);
-    await expect(args.onFavoriteClick).toHaveBeenCalledTimes(1);
-  },
-};
-
-export const Map: Story = {
-  args: {
-    variant: "map",
-    title: "Map Card",
-    dates: "Apr 17-22",
-    price: "$200",
-    rating: 4.80,
-    onFavoriteClick: fn(),
-  },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-    const card = canvas.getByTestId("ds-card");
-    await expect(card).toBeInTheDocument();
-
-    const heartButton = canvas.getByTestId("ds-card-heart");
-    await userEvent.click(heartButton);
-    await expect(args.onFavoriteClick).toHaveBeenCalledTimes(1);
-  },
-};
-
-export const StayDetails: Story = {
-  args: {
-    variant: "default",
-    title: "Gangneung, Korea",
-    subtitle: "Nov 28–30",
-    dates: "Nov 28–30",
-    price: "$89",
-    rating: 4.91,
-    onFavoriteClick: fn(),
-  },
-  parameters: {
-    layout: "padded",
-  },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-    const card = canvas.getByTestId("ds-card");
-    await expect(card).toBeInTheDocument();
-
-    const heartButton = canvas.getByTestId("ds-card-heart");
-    await userEvent.click(heartButton);
-    await expect(args.onFavoriteClick).toHaveBeenCalledTimes(1);
   },
 };

@@ -27,6 +27,10 @@ export interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "def
   children?: ReactNode;
 }
 
+/**
+ * A dropdown for selecting one option or a navigation menu.
+ * Figma 233:1865 (select) + 237:2184 (menu).
+ */
 export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropdown(
   { variant = "select", disabled = false, loading = false, label, icon, items = [], value, defaultValue, placeholder: placeholderProp, onValueChange, className, children, ...rest },
   ref,
@@ -92,7 +96,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
   const listId = `${base}-list`;
   const labelId = `${base}-label`;
 
-  // Menu variant (navigation menu)
+  // Menu variant (navigation/profile menu) — Figma 237:2184
   if (variant === "menu") {
     return (
       <div ref={ref} className={classes} data-testid="ds-dropdown" {...rest}>
@@ -119,7 +123,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
     );
   }
 
-  // Select variant (form dropdown)
+  // Select variant (form dropdown) — Figma 233:1865 + 233:1943
   return (
     <div ref={ref} className={classes} data-testid="ds-dropdown" aria-disabled={disabled || undefined} {...rest}>
       <div ref={root} className="ds-dropdown__field">

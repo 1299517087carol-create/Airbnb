@@ -2,8 +2,6 @@ import { forwardRef, useId, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import "./RadioButton.css";
 
-export type RadioButtonOrientation = "horizontal" | "vertical";
-
 export interface RadioButtonOption {
   value: string;
   label: string;
@@ -12,13 +10,11 @@ export interface RadioButtonOption {
 }
 
 export interface RadioButtonProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  /** Figma: Orientation — the layout direction when used as a group (`items`). */
-  orientation?: RadioButtonOrientation;
   /** For a single radio button, the text next to it; for a group, the group's title (legend). */
   label?: string;
   /** Figma: Sub Text */
   subText?: string;
-  /** If given, draws a group of radio buttons (radiogroup). A single radio button gives nothing to choose between, so you usually use this. */
+  /** If given, draws a group of radio buttons (radiogroup). */
   items?: RadioButtonOption[];
   /** The selected value of the group (controlled). */
   selected?: string;
@@ -30,13 +26,13 @@ export interface RadioButtonProps extends Omit<InputHTMLAttributes<HTMLInputElem
 
 /**
  * A radio button for choosing one option from a set.
+ * Figma 213:1943 — Radio Buttons with Labels.
  *
- * Without `items`, it draws one native `input[type=radio]` (group several by giving them the same name).
- * With `items`, it draws a group with fieldset + legend — moving with the arrow keys is handled by
- * the native radios that share the same name. ref points to the input for a single radio, or to the first input for a group.
+ * Without `items`, it draws one native `input[type=radio]`.
+ * With `items`, it draws a group with fieldset + legend.
  */
 export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(function RadioButton(
-  { orientation = "horizontal", label, subText, items, selected, defaultSelected, onSelectedChange, className, children, id: idProp, name: nameProp, disabled, ...rest },
+  { label, subText, items, selected, defaultSelected, onSelectedChange, className, children, id: idProp, name: nameProp, disabled, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -49,7 +45,8 @@ export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(functi
       if (selected === undefined) setInner(value);
       onSelectedChange?.(value);
     };
-    const classes = ["ds-radiobutton", "ds-radiobutton--group", `ds-radiobutton--${orientation}`, className]
+    const hasAnySubtext = items.some((item) => item.subText);
+    const classes = ["ds-radiobutton", "ds-radiobutton--group", hasAnySubtext && "ds-radiobutton--has-subtext", className]
       .filter(Boolean)
       .join(" ");
     return (
@@ -58,9 +55,9 @@ export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(functi
         <div className="ds-radiobutton__options">
           {items.map((item, i) => {
             const id = `${autoId}-${i}`;
+            const optionClasses = ["ds-radiobutton__option", item.subText && "ds-radiobutton__option--has-subtext"].filter(Boolean).join(" ");
             return (
-              <span key={item.value} className="ds-radiobutton__option">
-                {/* rest 를 먼저 펼친다 — 묶음의 선택 상태는 onSelectedChange 로만 바뀐다. */}
+              <span key={item.value} className={optionClasses}>
                 <input
                   {...rest}
                   ref={i === 0 ? ref : undefined}
@@ -93,7 +90,8 @@ export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(functi
 
   const id = idProp ?? autoId;
   const text = label ?? children;
-  const classes = ["ds-radiobutton", `ds-radiobutton--${orientation}`, className].filter(Boolean).join(" ");
+  const hasSubtext = Boolean(subText);
+  const classes = ["ds-radiobutton", hasSubtext && "ds-radiobutton--has-subtext", className].filter(Boolean).join(" ");
   return (
     <span className={classes} data-testid="ds-radiobutton">
       <input ref={ref} id={id} type="radio" name={nameProp} className="ds-radiobutton__field" disabled={disabled} {...rest} />

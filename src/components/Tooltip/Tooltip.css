@@ -1,4 +1,4 @@
-/* Tooltip — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Tooltip — Figma 235:2931 */
 .ds-tooltip {
   position: relative;
   display: inline-flex;
@@ -8,61 +8,146 @@
 .ds-tooltip__anchor {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-sm);
-  text-decoration: underline dotted;
-  text-underline-offset: calc(var(--spacing) * 0.75);
   cursor: help;
   color: var(--color-text);
 }
 
 .ds-tooltip__anchor:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
+/* Bubble */
 .ds-tooltip__bubble {
   position: absolute;
   z-index: 10;
-  max-width: calc(var(--spacing) * 56);
-  width: max-content;
-  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
-  border-radius: var(--radius-sm);
-  background: var(--color-text);
-  color: var(--color-bg);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-tight);
-  box-shadow: var(--shadow-md);
+  width: 253px;
+  height: 121px;
   pointer-events: none;
 }
 
+.ds-tooltip__bubble[hidden] {
+  display: none;
+}
+
+/* SVG shape - the bubble with arrow */
+.ds-tooltip__shape {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* White variant */
+.ds-tooltip--white .ds-tooltip__shape path {
+  fill: var(--color-surface);
+  stroke: var(--color-neutral-04);
+  stroke-width: 2;
+}
+
+/* Black variant */
+.ds-tooltip--black .ds-tooltip__shape path {
+  fill: var(--color-text);
+  stroke: none;
+}
+
+/* Content area */
+.ds-tooltip__content {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ds-tooltip--white .ds-tooltip__content {
+  color: var(--color-text);
+}
+
+.ds-tooltip--black .ds-tooltip__content {
+  color: var(--color-surface);
+}
+
+/* Title */
+.ds-tooltip__title {
+  display: block;
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+/* Label */
+.ds-tooltip__label {
+  display: block;
+}
+
+/* Close button */
+.ds-tooltip__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  border-radius: 4px;
+}
+
+.ds-tooltip__close:hover {
+  opacity: 0.7;
+}
+
+.ds-tooltip__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Bubble positions - transform the entire bubble including arrow */
 .ds-tooltip--top .ds-tooltip__bubble {
   bottom: 100%;
   left: 50%;
-  transform: translate(-50%, calc(var(--spacing) * -1.5));
+  transform: translateX(-50%);
+  margin-bottom: 0;
 }
+
 .ds-tooltip--bottom .ds-tooltip__bubble {
   top: 100%;
   left: 50%;
-  transform: translate(-50%, calc(var(--spacing) * 1.5));
+  transform: translateX(-50%) scaleY(-1);
+  margin-top: 0;
 }
+
+.ds-tooltip--bottom .ds-tooltip__content {
+  transform: scaleY(-1);
+}
+
 .ds-tooltip--left .ds-tooltip__bubble {
   right: 100%;
   top: 50%;
-  transform: translate(calc(var(--spacing) * -1.5), -50%);
+  transform: translateY(-50%) rotate(90deg) scaleY(-1);
+  margin-right: 0;
 }
+
+.ds-tooltip--left .ds-tooltip__content {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
 .ds-tooltip--right .ds-tooltip__bubble {
   left: 100%;
   top: 50%;
-  transform: translate(calc(var(--spacing) * 1.5), -50%);
+  transform: translateY(-50%) rotate(-90deg);
+  margin-left: 0;
 }
 
-@media (max-width: 600px) {
-  .ds-tooltip--left .ds-tooltip__bubble,
-  .ds-tooltip--right .ds-tooltip__bubble {
-    top: 100%;
-    bottom: auto;
-    left: 50%;
-    right: auto;
-    transform: translate(-50%, calc(var(--spacing) * 1.5));
-  }
+.ds-tooltip--right .ds-tooltip__content {
+  transform: rotate(90deg);
 }

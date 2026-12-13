@@ -1,64 +1,57 @@
-/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Button — Figma 232:1522 */
 .ds-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--spacing) * 2);
-  border: var(--border-width-thin) solid transparent;
-  border-radius: var(--radius-md);
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   font-family: var(--font-sans);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-normal);
+  font-weight: 590;
+  line-height: 1;
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 
-/* ── Sizes ── */
-.ds-button--l {
-  min-width: calc(var(--spacing) * 130);
-  min-height: calc(var(--spacing) * 12);
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2);
-  font-size: var(--text-type-body-copy-16pt-semibold);
+/* ── Sizes — Figma: Full Width 520×47, Small 91×48 ── */
+.ds-button--fullWidth {
+  width: 520px;
+  min-height: 47px;
+  padding: 14px 24px;
+  font-size: 16px;
 }
 
-.ds-button--m {
-  min-height: calc(var(--spacing) * 12);
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
-  font-size: var(--text-body-2);
+.ds-button--small {
+  min-width: 91px;
+  min-height: 48px;
+  padding: 14px 20px;
+  font-size: 13px;
 }
 
-.ds-button--s {
-  min-width: calc(var(--spacing) * 23);
-  min-height: calc(var(--spacing) * 12);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-  font-size: var(--text-type-body-copy-13pt-semibold);
-}
-
-/* ── Primary ── */
+/* ── Primary — Figma: gradient bg, white text ── */
 .ds-button--primary {
-  background-image: var(--gradient-primary-buttons-5);
-  background-color: transparent;
-  color: var(--color-on-primary);
+  background-image: var(--gradient-primary-buttons-5, var(--color-text));
+  color: var(--color-surface);
 }
 
-.ds-button--primary.ds-button--s {
-  background-image: var(--gradient-primary-buttons-6);
+.ds-button--primary.ds-button--small {
+  background-image: var(--gradient-primary-buttons-6, var(--color-text));
 }
 
 .ds-button--primary:hover:not(:disabled) {
-  background-image: var(--gradient-primary-buttons-1);
+  background-image: var(--gradient-primary-buttons-1, var(--color-neutral-08));
 }
 
-.ds-button--primary.ds-button--s:hover:not(:disabled) {
-  background-image: var(--gradient-primary-buttons-2);
+.ds-button--primary.ds-button--small:hover:not(:disabled) {
+  background-image: var(--gradient-primary-buttons-2, var(--color-neutral-08));
 }
 
 .ds-button--primary:active:not(:disabled) {
-  background-image: var(--gradient-primary-buttons-3);
+  background-image: var(--gradient-primary-buttons-3, var(--color-neutral-07));
 }
 
-.ds-button--primary.ds-button--s:active:not(:disabled) {
-  background-image: var(--gradient-primary-buttons-4);
+.ds-button--primary.ds-button--small:active:not(:disabled) {
+  background-image: var(--gradient-primary-buttons-4, var(--color-neutral-07));
 }
 
 .ds-button--primary:focus-visible {
@@ -67,33 +60,19 @@
   outline: none;
 }
 
-.ds-button--primary.ds-button--s:focus-visible {
-  background: var(--color-text);
-  border-color: var(--color-neutral-04);
-}
-
 .ds-button--primary:disabled {
-  background: var(--color-border);
-  color: var(--color-on-primary);
+  background: var(--color-neutral-03);
+  color: var(--color-surface);
 }
 
 .ds-button--primary.ds-button--loading {
-  background: var(--color-border);
+  background: var(--color-neutral-03);
 }
 
-.ds-button--primary:disabled {
-  background: var(--color-border);
-  color: var(--color-on-primary);
-}
-
-.ds-button--primary.ds-button--loading {
-  background: var(--color-border);
-}
-
-/* ── Secondary ── */
+/* ── Secondary — Figma: bg #222222, white text ── */
 .ds-button--secondary {
   background: var(--color-text);
-  color: var(--color-on-primary);
+  color: var(--color-surface);
   border-color: transparent;
 }
 
@@ -112,31 +91,11 @@
 }
 
 .ds-button--secondary:disabled {
-  background: var(--color-border);
-  color: var(--color-on-primary);
+  background: var(--color-neutral-03);
+  color: var(--color-surface);
 }
 
-/* ── Outline ── */
-.ds-button--outline {
-  background: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
-}
-
-.ds-button--outline:hover:not(:disabled) {
-  background: var(--color-neutral-01);
-}
-
-.ds-button--outline:active:not(:disabled) {
-  background: var(--color-neutral-02);
-}
-
-.ds-button--outline:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-/* ── Tertiary ── */
+/* ── Tertiary — Figma: border #222222, text #222222, transparent bg ── */
 .ds-button--tertiary {
   background: transparent;
   border-color: var(--color-text);
@@ -156,23 +115,25 @@
   outline: none;
 }
 
-/* ── Disabled ── */
-.ds-button:disabled,
-.ds-button[aria-disabled="true"] {
-  background: var(--color-border);
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
+.ds-button--tertiary:disabled {
+  background: var(--color-neutral-03);
   border-color: transparent;
+  color: var(--color-surface);
+}
+
+/* ── Disabled ── */
+.ds-button:disabled {
+  cursor: not-allowed;
 }
 
 /* ── Loading ── */
 .ds-button--loading {
-  background: var(--color-border);
   color: transparent;
   cursor: wait;
 }
 
 .ds-button__loader {
+  position: absolute;
   display: inline-flex;
   align-items: center;
   justify-content: center;
